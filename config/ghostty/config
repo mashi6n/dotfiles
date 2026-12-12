@@ -1,10 +1,15 @@
 theme = Catppuccin Mocha
 font-family = "SFMono Nerd Font"
-font-family = "Osaka-Mono"
+font-family = "Osaka"
 font-style = "Regular"
 font-style-bold = "Medium"
 font-size = 14
 font-thicken = true
+
+font-codepoint-map = U+3000-U+30FF=Osaka
+font-codepoint-map = U+3400-U+4DBF=Osaka
+font-codepoint-map = U+4E00-U+9FFF=Osaka
+font-codepoint-map = U+FF00-U+FFEF=Osaka
 
 shell-integration-features = no-cursor
 cursor-style = block
