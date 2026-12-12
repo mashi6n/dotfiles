@@ -42,5 +42,5 @@ echo "Detected host: $HOST"
 nix run ".#homeConfigurations.${HOST}.activationPackage"
 
 if [ "$PLATFORM" = "darwin" ]; then
-  sudo nix run nix-darwin -- switch --flake ".#${HOST}"
+  sudo -H nix run nix-darwin -- switch --flake ".#${HOST}"
 fi
