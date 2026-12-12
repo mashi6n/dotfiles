@@ -15,6 +15,8 @@ in
     };
 
     initContent = ''
+      eval "$(sheldon source)"
+
       autoload -Uz colors && colors
       zstyle ':completion:*' menu select
 
@@ -25,6 +27,8 @@ in
       bindkey -e
 
       export TERM="xterm-256color"
+      unsetopt SHARE_HISTORY
+      setopt INC_APPEND_HISTORY
 
       if [ -d "$HOME/.safe-chain" ]; then
           source "$HOME/.safe-chain/scripts/init-posix.sh"
@@ -53,7 +57,8 @@ in
 
   programs.sheldon = {
     enable = true;
-    enableZshIntegration = true;
+    # release-25.11 uses deprecated zsh.initExtra; initialize in initContent above.
+    enableZshIntegration = false;
   };
   xdg.configFile."sheldon/plugins.toml".source = ./../config/sheldon/plugins.toml;
 
